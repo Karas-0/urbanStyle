@@ -298,7 +298,11 @@ export default function HomePage() {
                 >
                   <div className="relative aspect-[3/4] bg-gray-50 overflow-hidden">
                     <img
-                      src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&q=80"
+                      src={
+                        product.images?.find(i => i.is_primary)?.image_url ||
+                        product.images?.[0]?.image_url ||
+                        'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&q=80'
+                      }
                       alt={product.name}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       loading="lazy"

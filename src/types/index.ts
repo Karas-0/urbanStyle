@@ -22,6 +22,7 @@ export type Product = {
   created_at: string;
   updated_at: string;
   category?: Category;
+  images?: ProductImage[];  // included in list endpoints for card display
 };
 
 export type ProductImage = {

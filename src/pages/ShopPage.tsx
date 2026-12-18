@@ -282,6 +282,7 @@ export default function ShopPage() {
                       <div className="relative aspect-[3/4] bg-dark-800 overflow-hidden">
                         <img
                           src={
+                            product.images?.[0]?.image_url ||
                             'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80'
                           }
                           alt={product.name}
