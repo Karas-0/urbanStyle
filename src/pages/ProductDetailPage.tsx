@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, ShoppingCart, Minus, Plus, Check } from 'lucide-react';
 import { productApi } from '../lib/productApi';
 import { cartApi } from '../lib/cartApi';
@@ -9,7 +9,6 @@ import { useToast } from '../components/ui/Toast';
 
 export default function ProductDetailPage() {
   const { id } = useParams<{ id: string }>();
-  const navigate = useNavigate();
   const { showToast } = useToast();
   const [product, setProduct] = useState<ProductWithDetails | null>(null);
   const [loading, setLoading] = useState(true);
@@ -22,18 +21,17 @@ export default function ProductDetailPage() {
     if (!id) return;
     setLoading(true);
     productApi
-      .getProductById(id)
-      .then((data) => {
+      .getById(id)
+      .then((data: ProductWithDetails) => {
         setProduct(data);
-        // Auto-select first available variant
-        const firstAvailable = data.variants.find((v) => v.stock_quantity > 0);
+        const firstAvailable = data.variants.find((v: ProductVariant) => v.stock_quantity > 0);
         if (firstAvailable) {
           setSelectedVariant(firstAvailable);
         } else if (data.variants.length > 0) {
           setSelectedVariant(data.variants[0]);
         }
       })
-      .catch((err) => {
+      .catch((err: Error) => {
         console.error(err);
         showToast('Failed to load product', 'error');
       })
