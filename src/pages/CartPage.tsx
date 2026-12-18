@@ -117,7 +117,7 @@ export default function CartPage() {
                 >
                   <img
                     src={
-                      item.product.images[0]?.image_url ||
+                      item.product.images?.[0]?.image_url ||
                       'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=200&q=80'
                     }
                     alt={item.product.name}
