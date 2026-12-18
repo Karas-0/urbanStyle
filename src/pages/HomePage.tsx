@@ -4,19 +4,96 @@ import { ArrowRight, ChevronRight, ShoppingBag, Heart } from 'lucide-react';
 import { productApi } from '../lib/productApi';
 import type { Product } from '../types';
 
-// Static hero & category images (bundled with the app)
+// Static hero images (bundled with the app)
 import heroMan from '../assets/hero-man.jpg';
-import catWomen from '../assets/cat-women.jpg';
-import catMen from '../assets/cat-men.jpg';
-import catShoes from '../assets/cat-shoes.jpg';
-import catAccessories from '../assets/cat-accessories.jpg';
 import saleBanner from '../assets/sale-banner.jpg';
 
-const CATEGORIES = [
-  { label: "Men's Fashion", img: catMen, href: '/shop?gender=men' },
-  { label: "Women's Fashion", img: catWomen, href: '/shop?gender=women' },
-  { label: 'Shoes', img: catShoes, href: '/shop?category=sneakers' },
-  { label: 'Accessories', img: catAccessories, href: '/shop?category=accessories' },
+// 4 hero category cards
+const HERO_CATEGORIES = [
+  {
+    label: "Men's Fashion",
+    img: 'https://images.unsplash.com/photo-1617137968427-85924c800a22?w=600&q=80&fit=crop&crop=top',
+    href: '/shop?gender=men',
+  },
+  {
+    label: "Women's Fashion",
+    img: 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=600&q=80&fit=crop&crop=top',
+    href: '/shop?gender=women',
+  },
+  {
+    label: 'Shoes',
+    img: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80&fit=crop',
+    href: '/shop?category=sneakers',
+  },
+  {
+    label: 'Accessories',
+    img: 'https://images.unsplash.com/photo-1627123424574-724758594e93?w=600&q=80&fit=crop',
+    href: '/shop?category=accessories',
+  },
+];
+
+// All 10 categories with unique images
+const ALL_CATEGORIES = [
+  {
+    label: 'T-Shirts',
+    img: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&q=80&fit=crop',
+    href: '/shop?category=t-shirts',
+    gender: 'Men',
+  },
+  {
+    label: 'Shirts',
+    img: 'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=400&q=80&fit=crop',
+    href: '/shop?category=shirts',
+    gender: 'Men',
+  },
+  {
+    label: 'Trousers',
+    img: 'https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=400&q=80&fit=crop',
+    href: '/shop?category=trousers',
+    gender: 'Men',
+  },
+  {
+    label: 'Jackets',
+    img: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=400&q=80&fit=crop',
+    href: '/shop?category=jackets',
+    gender: 'Men',
+  },
+  {
+    label: 'Dresses',
+    img: 'https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=400&q=80&fit=crop&crop=top',
+    href: '/shop?category=dresses',
+    gender: 'Women',
+  },
+  {
+    label: 'Tops',
+    img: 'https://images.unsplash.com/photo-1485462537746-965f33f7f6a7?w=400&q=80&fit=crop&crop=top',
+    href: '/shop?category=tops',
+    gender: 'Women',
+  },
+  {
+    label: 'Skirts',
+    img: 'https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=400&q=80&fit=crop&crop=top',
+    href: '/shop?category=skirts',
+    gender: 'Women',
+  },
+  {
+    label: 'Coats',
+    img: 'https://images.unsplash.com/photo-1548624313-0396c75e4b1a?w=400&q=80&fit=crop&crop=top',
+    href: '/shop?category=coats',
+    gender: 'Women',
+  },
+  {
+    label: 'Sneakers',
+    img: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80&fit=crop',
+    href: '/shop?category=sneakers',
+    gender: 'Unisex',
+  },
+  {
+    label: 'Accessories',
+    img: 'https://images.unsplash.com/photo-1627123424574-724758594e93?w=400&q=80&fit=crop',
+    href: '/shop?category=accessories',
+    gender: 'Unisex',
+  },
 ];
 
 export default function HomePage() {
@@ -112,8 +189,8 @@ export default function HomePage() {
                   key={i}
                   onClick={() => setHeroSlide(i)}
                   className={`transition-all rounded-full ${i === heroSlide
-                      ? 'w-8 h-2 bg-accent'
-                      : 'w-2 h-2 bg-dark-300'
+                    ? 'w-8 h-2 bg-accent'
+                    : 'w-2 h-2 bg-dark-300'
                     }`}
                   aria-label={`Slide ${i + 1}`}
                 />
@@ -126,7 +203,7 @@ export default function HomePage() {
       {/* ── CATEGORY CARDS ──────────────────────────────────── */}
       <section className="max-w-7xl mx-auto px-6 lg:px-8 py-10">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          {CATEGORIES.map(({ label, img, href }) => (
+          {HERO_CATEGORIES.map(({ label, img, href }) => (
             <Link
               key={label}
               to={href}
@@ -139,10 +216,8 @@ export default function HomePage() {
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   loading="lazy"
                 />
-                {/* Dark overlay */}
                 <div className="absolute inset-0 bg-dark-900/20 group-hover:bg-dark-900/10 transition-colors" />
               </div>
-              {/* Label bar */}
               <div className="absolute bottom-0 inset-x-0 flex items-center justify-between bg-white/90 backdrop-blur-sm px-4 py-3">
                 <span className="font-semibold text-dark-900 text-sm">{label}</span>
                 <div className="w-7 h-7 rounded-full bg-dark-900 flex items-center justify-center flex-shrink-0">
@@ -151,6 +226,40 @@ export default function HomePage() {
               </div>
             </Link>
           ))}
+        </div>
+      </section>
+
+      {/* ── ALL CATEGORIES ──────────────────────────────────── */}
+      <section className="bg-white py-12">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="flex items-center justify-between mb-6">
+            <h2 className="font-display text-2xl text-dark-900 font-bold">Browse by Category</h2>
+            <Link to="/shop" className="text-accent text-sm font-semibold flex items-center gap-1 hover:gap-2 transition-all">
+              View All <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
+            {ALL_CATEGORIES.map(({ label, img, href, gender }) => (
+              <Link
+                key={label}
+                to={href}
+                className="group flex flex-col items-center text-center"
+              >
+                <div className="w-full aspect-square rounded-2xl overflow-hidden bg-gray-50 mb-3">
+                  <img
+                    src={img}
+                    alt={label}
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    loading="lazy"
+                  />
+                </div>
+                <span className="font-semibold text-dark-900 text-sm group-hover:text-accent transition-colors">
+                  {label}
+                </span>
+                <span className="text-dark-400 text-xs mt-0.5">{gender}</span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 

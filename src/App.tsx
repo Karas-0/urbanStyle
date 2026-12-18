@@ -26,6 +26,8 @@ export default function App() {
               <Route path="/about" element={<AboutPage />} />
               <Route path="/shop" element={<ShopPage />} />
               <Route path="/shop/:id" element={<ProductDetailPage />} />
+              <Route path="/products/:id" element={<ProductDetailPage />} />
+              <Route path="/products/:id" element={<ProductDetailPage />} />
               <Route path="/cart" element={<CartPage />} />
               <Route path="/checkout" element={<CheckoutPage />} />
             </Route>
