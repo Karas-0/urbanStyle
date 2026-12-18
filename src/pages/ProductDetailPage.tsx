@@ -171,8 +171,13 @@ export default function ProductDetailPage() {
 
             <div className="flex items-baseline gap-3 mb-8">
               <span className="text-accent font-display text-3xl font-bold">
-                ${selectedVariant?.price.toFixed(2) || product.price.toFixed(2)}
+                ${product.price.toFixed(2)}
               </span>
+              {product.original_price && product.original_price > product.price && (
+                <span className="text-dark-500 text-lg line-through">
+                  ${product.original_price.toFixed(2)}
+                </span>
+              )}
               {selectedVariant && selectedVariant.stock_quantity > 0 && selectedVariant.stock_quantity <= 5 && (
                 <span className="text-sm text-orange-400">Only {selectedVariant.stock_quantity} left</span>
               )}

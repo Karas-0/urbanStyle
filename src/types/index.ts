@@ -39,7 +39,7 @@ export type ProductVariant = {
   sku: string | null;
   size: string;
   color: string;
-  price: number;
+  price?: number;         // optional — not in DB, derived from product.price
   stock_quantity: number;
   is_available: boolean;
   created_at: string;

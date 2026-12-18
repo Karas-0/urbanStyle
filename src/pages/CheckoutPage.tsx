@@ -107,7 +107,7 @@ export default function CheckoutPage() {
     }
   };
 
-  const subtotal = cartItems.reduce((sum, item) => sum + (item.variant?.price ?? 0) * item.quantity, 0);
+  const subtotal = cartItems.reduce((sum, item) => sum + (item.product?.price ?? 0) * item.quantity, 0);
   const shipping = subtotal > 200 ? 0 : 15;
   const total = subtotal + shipping;
 
@@ -305,7 +305,7 @@ export default function CheckoutPage() {
                           {[item.variant?.size, item.variant?.color].filter(Boolean).join(' · ')} × {item.quantity}
                         </p>
                         <p className="text-accent text-sm font-semibold mt-1">
-                          ${((item.variant?.price ?? 0) * item.quantity).toFixed(2)}
+                          ${((item.product?.price ?? 0) * item.quantity).toFixed(2)}
                         </p>
                       </div>
                     </div>
@@ -378,9 +378,8 @@ function Field({ label, name, type, placeholder, value, onChange, error, require
         value={value}
         onChange={onChange}
         required={required}
-        className={`w-full bg-dark-800 border rounded-lg px-4 py-3 text-dark-100 text-sm placeholder:text-dark-500 focus:outline-none transition-colors ${
-          error ? 'border-red-500 focus:border-red-400' : 'border-dark-700 focus:border-accent'
-        }`}
+        className={`w-full bg-dark-800 border rounded-lg px-4 py-3 text-dark-100 text-sm placeholder:text-dark-500 focus:outline-none transition-colors ${error ? 'border-red-500 focus:border-red-400' : 'border-dark-700 focus:border-accent'
+          }`}
       />
       {error && <p className="mt-1.5 text-red-400 text-xs">{error}</p>}
     </div>

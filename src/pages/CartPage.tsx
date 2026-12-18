@@ -63,7 +63,7 @@ export default function CartPage() {
     }
   };
 
-  const subtotal = cartItems.reduce((sum, item) => sum + item.variant.price * item.quantity, 0);
+  const subtotal = cartItems.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
   const shipping = subtotal > 200 ? 0 : 15;
   const total = subtotal + shipping;
 
@@ -173,7 +173,7 @@ export default function CartPage() {
 
                     <div className="flex items-center gap-4">
                       <span className="text-accent font-semibold text-lg">
-                        ${(item.variant.price * item.quantity).toFixed(2)}
+                        ${(item.product.price * item.quantity).toFixed(2)}
                       </span>
                       <button
                         onClick={() => handleRemoveItem(item.id)}
